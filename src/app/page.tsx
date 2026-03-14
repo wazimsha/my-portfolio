@@ -6,16 +6,17 @@ import { SkillsSection } from "@/components/sections/SkillsSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { PageWrapper } from "@/components/layout/PageWrapper";
+import GlassNavbar from "@/components/sections/Navbar";
 
 export default function Page() {
   return (
     <PageWrapper>
+      <GlassNavbar></GlassNavbar>
       <HeroSection />
       <AboutSection />
       <WorkExperienceSection />
-      <EducationSection />
-      <ProjectsSection />
       <SkillsSection />
+      <ProjectsSection />
       <ContactSection /> 
     </PageWrapper>
   );

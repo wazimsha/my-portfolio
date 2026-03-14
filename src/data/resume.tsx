@@ -13,7 +13,7 @@ export const DATA = {
     "I'm a full-stack developer that loves building products and web apps that can impact millions of lives.",
   summary:
     "A self-taught software developer, functioning in the industry for 3+ years now. I make meaningful and delightful digital products that create an equilibrium between user needs and business goals.",
-  avatarUrl: "/you.png",
+  avatarUrl: "/sha.png",
   arrow: "/arrow.png",
   skills: [
     "React",
