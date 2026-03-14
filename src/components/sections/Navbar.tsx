@@ -2,10 +2,11 @@
 
 import React, { useState, useEffect } from "react";
 
+// Moved outside the component so it doesn't trigger useEffect dependency warnings!
+const navItems = ["Home", "About", "Experience", "Skills", "Projects", "Contact"];
+
 const GlassNavbar = () => {
   const [activeItem, setActiveItem] = useState("Home");
-  const navItems = ["Home", "About", "Experience", "Skills", "Projects", "Contact"];
-
   const [scrolled, setScrolled] = useState(false);
 
   // 1. Scroll Spy & Navbar Minimizer
@@ -32,18 +33,18 @@ const GlassNavbar = () => {
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []); // Empty dependency array ensures it only runs on mount
+  }, []); // Clean empty dependency array works perfectly now
 
   // 2. Custom Smooth Scroll Handler
   const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, item: string) => {
     e.preventDefault(); // Stop the default `#` jump
     setActiveItem(item);
     
+    // Smooth scroll logic
     const targetId = item.toLowerCase();
     const element = document.getElementById(targetId);
     
     if (element) {
-      // Calculate exact position minus 80px so the navbar doesn't cover the section title
       const y = element.getBoundingClientRect().top + window.scrollY - 80;
       window.scrollTo({ top: y, behavior: "smooth" });
     }
@@ -74,7 +75,7 @@ const GlassNavbar = () => {
       </nav>
 
     </div>
-  );
+  ); 
 };
 
 export default GlassNavbar;

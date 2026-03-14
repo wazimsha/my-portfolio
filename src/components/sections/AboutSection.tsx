@@ -80,7 +80,7 @@ export function AboutSection() {
 
                 <div className="space-y-4 text-muted-foreground/90 text-sm sm:text-base leading-relaxed" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                   <p>
-                    I'm a Frontend Developer based in Kerala, India, with over 3 years of experience building scalable, high-performance web applications. Specializing in React, TypeScript, and Tailwind CSS, I have deep expertise in the Shopify ecosystem—from custom app development to headless commerce with Hydrogen.
+                    I&apos;m a Frontend Developer based in Kerala, India, with over 3 years of experience building scalable, high-performance web applications. Specializing in React, TypeScript, and Tailwind CSS, I have deep expertise in the Shopify ecosystem—from custom app development to headless commerce with Hydrogen.
                   </p>
                   <p>
                     I thrive at the intersection of clean architecture and intuitive user experiences. My work spans optimizing core frontend performance, seamlessly integrating GraphQL/REST APIs, and wiring up next-generation AI workflows using Together AI to automate complex processes.

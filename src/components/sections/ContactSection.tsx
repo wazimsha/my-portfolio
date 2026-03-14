@@ -4,8 +4,8 @@ import Link from "next/link";
 const BLUR_FADE_DELAY = 0.04;
 
 export function ContactSection() {
-  const email = "hello@yourdomain.com"; // Replace with your actual email
-  const linkedInUrl = "https://linkedin.com/in/yourprofile"; // Replace with your LinkedIn URL
+  const email = "sharoonwazimk@gmail.com"; // Replace with your actual email
+  const linkedInUrl = "https://www.linkedin.com/in/sharoon-wazim-k/"; // Replace with your LinkedIn URL
 
   return (
     <section id="contact" className="relative w-full py-24 px-4 md:px-8 overflow-hidden">
@@ -31,7 +31,7 @@ export function ContactSection() {
             </div>
             
             <h2 className="text-5xl md:text-7xl font-black tracking-tighter text-white" style={{ fontFamily: "'Bebas Neue', 'Arial Black', sans-serif", letterSpacing: "0.02em" }}>
-              Let's Build <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">Together.</span>
+              Let&apos;s Build <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">Together.</span>
             </h2>
             
             <p className="max-w-[500px] text-muted-foreground md:text-lg font-light leading-relaxed" style={{ fontFamily: "'DM Sans', sans-serif" }}>
@@ -77,7 +77,7 @@ export function ContactSection() {
                   </div>
                   <div className="text-center">
                     <h3 className="text-xl font-bold text-white mb-2">Connect on LinkedIn</h3>
-                    <p className="text-blue-300/80 text-sm">Let's expand the network</p>
+                    <p className="text-blue-300/80 text-sm">Let&apos;s expand the network</p>
                   </div>
                 </div>
             </Link>
