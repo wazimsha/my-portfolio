@@ -33,33 +33,33 @@ export const DATA = {
     { href: "/blog", icon: NotebookIcon, label: "Blog" },
   ],
   contact: {
-    email: "hello@example.com",
+    email: "sharoonwazimk@gmail.com",
     tel: "+123456789",
     social: {
       GitHub: {
         name: "GitHub",
-        url: "https://github.com/codewithharshad",
+        url: "https://github.com/wazimsha",
         icon: Icons.github,
 
         navbar: true,
       },
       LinkedIn: {
         name: "LinkedIn",
-        url: "https://www.linkedin.com/in/codewithharshad",
+        url: "https://www.linkedin.com/in/sharoon-wazim-k/",
         icon: Icons.linkedin,
 
         navbar: true,
       },
       X: {
         name: "X",
-        url: "https://x.com/codewithharshad",
+        url: "https://www.linkedin.com/in/sharoon-wazim-k/",
         icon: Icons.x,
 
         navbar: true,
       },
       Youtube: {
         name: "Youtube",
-        url: "https://www.youtube.com/@codewithharshad",
+        url: "https://www.linkedin.com/in/sharoon-wazim-k/",
         icon: Icons.youtube,
         navbar: true,
       },
