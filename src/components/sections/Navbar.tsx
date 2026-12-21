@@ -1,81 +1,101 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { Menu, X } from "lucide-react";
+import { useState } from "react";
+import { PROFILE } from "@/data/portfolio";
+import { cn } from "@/lib/utils";
 
-// Moved outside the component so it doesn't trigger useEffect dependency warnings!
-const navItems = ["Home", "About", "Experience", "Skills", "Projects", "Contact"];
+const LINKS = [
+  { href: "#work", label: "Work" },
+  { href: "#builds", label: "Builds" },
+  { href: "#experience", label: "Experience" },
+  { href: "#skills", label: "Skills" },
+  { href: "#contact", label: "Contact" },
+];
 
-const GlassNavbar = () => {
-  const [activeItem, setActiveItem] = useState("Home");
+export function Navbar() {
+  const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
-
-  // 1. Scroll Spy & Navbar Minimizer
-  useEffect(() => {
-    const handleScroll = () => {
-      // Minimize navbar slightly when scrolling down
-      setScrolled(window.scrollY > 20);
-
-      // Scroll Spy: Automatically update active tab based on scroll position
-      const scrollPosition = window.scrollY + 100; // Small offset for the fixed navbar
-
-      navItems.forEach((item) => {
-        const section = document.getElementById(item.toLowerCase());
-        if (section) {
-          const sectionTop = section.offsetTop;
-          const sectionHeight = section.offsetHeight;
-
-          if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-            setActiveItem(item);
-          }
-        }
-      });
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []); // Clean empty dependency array works perfectly now
-
-  // 2. Custom Smooth Scroll Handler
-  const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, item: string) => {
-    e.preventDefault(); // Stop the default `#` jump
-    setActiveItem(item);
-    
-    // Smooth scroll logic
-    const targetId = item.toLowerCase();
-    const element = document.getElementById(targetId);
-    
-    if (element) {
-      const y = element.getBoundingClientRect().top + window.scrollY - 80;
-      window.scrollTo({ top: y, behavior: "smooth" });
-    }
-  };
+  const [open, setOpen] = useState(false);
+  useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 40));
 
   return (
-    <div className={`fixed top-6 right-6 md:right-10 z-[100] transition-all duration-500 ${scrolled ? "top-4" : "top-8"}`}>
-      
-      <nav className="flex items-center p-1 sm:p-1.5 gap-1 bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.3),inset_0_1px_1px_rgba(255,255,255,0.1)] rounded-full group hover:bg-white/10 transition-colors duration-500">
-        
-        {navItems.map((item) => (
+    <motion.header
+      initial={{ y: -40, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      className="fixed inset-x-0 top-4 z-50 flex justify-center px-4"
+    >
+      <nav
+        className={cn(
+          "flex w-full max-w-6xl items-center justify-between rounded-full border px-3 py-2 transition-all duration-500",
+          scrolled
+            ? "border-white/10 bg-[#0a0d0b]/70 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.7)] backdrop-blur-xl"
+            : "border-transparent bg-transparent",
+        )}
+      >
+        <a href="#top" className="flex items-center gap-3 pl-2">
+          <span className="grid h-9 w-9 place-items-center rounded-full bg-lime font-display text-sm font-bold text-[#08110a]">
+            SW
+          </span>
+          <span className="hidden font-display text-sm font-semibold tracking-tight text-white sm:block">
+            {PROFILE.name}
+          </span>
+        </a>
+        <ul className="hidden items-center gap-1 md:flex">
+          {LINKS.map((l) => (
+            <li key={l.href}>
+              <a
+                href={l.href}
+                className="rounded-full px-4 py-2 text-sm text-white/60 transition hover:bg-white/5 hover:text-white"
+              >
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div className="flex items-center gap-2">
           <a
-            key={item}
-            href={`#${item.toLowerCase()}`}
-            onClick={(e) => handleScrollTo(e, item)}
-            className={`relative px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-medium tracking-wide transition-all duration-300 ease-out overflow-hidden ${
-              activeItem === item
-                ? "text-white shadow-[0_0_15px_rgba(255,255,255,0.1),inset_0_1px_1px_rgba(255,255,255,0.3)] border border-white/20 bg-white/10"
-                : "text-white/50 hover:text-white hover:bg-white/10 border border-transparent hover:scale-105 active:scale-95"
-            }`}
+            href={PROFILE.cv}
+            download
+            className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#07090a] transition hover:bg-lime"
           >
-            <span className="relative z-10">{item}</span>
-            {activeItem === item && (
-              <span className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 to-purple-500/10 blur-sm -z-0" />
-            )}
+            Download CV
           </a>
-        ))}
+          <button
+            type="button"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((o) => !o)}
+            className="grid h-9 w-9 place-items-center rounded-full border border-white/15 text-white md:hidden"
+          >
+            {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
+        </div>
       </nav>
-
-    </div>
-  ); 
-};
-
-export default GlassNavbar;
+      <AnimatePresence>
+        {open && (
+          <motion.ul
+            initial={{ opacity: 0, y: -10, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.98 }}
+            className="glass absolute inset-x-4 top-16 rounded-3xl p-3 md:hidden"
+          >
+            {LINKS.map((l) => (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className="block rounded-2xl px-4 py-3 font-display text-lg text-white hover:bg-white/5"
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </motion.ul>
+        )}
+      </AnimatePresence>
+    </motion.header>
+  );
+}

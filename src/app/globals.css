@@ -4,9 +4,9 @@
 
 @layer base {
   :root {
-    --background: #11071F; 
-    --foreground: #ffffff;   
-    --secondary-bg: #1A0B2E;
+    --background: #07090a;
+    --foreground: #ffffff;
+    --secondary-bg: #0b0e0c;
 
 
     --card: #FFFFFF;
@@ -30,7 +30,7 @@
     --destructive: #FF0000;
     --destructive-foreground: #FFFFFF;
 
-    --border: #E5E7EB;
+    --border: rgba(255,255,255,0.1);
     --input: #D1D5DB;
     --ring: #000000;
 
@@ -63,3 +63,44 @@ code {
 }
 
  
+
+/* ---------- 3D portfolio design system ---------- */
+html { scroll-behavior: auto; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+.text-gradient {
+  background: linear-gradient(100deg, #d9f99d 0%, #95bf47 40%, #2dd4bf 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass {
+  background: linear-gradient(135deg, rgba(255,255,255,0.10), rgba(255,255,255,0.03));
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 20px 50px -20px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.12);
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes marquee-x { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee-x 40s linear infinite; padding-right: 3rem; }
+
+@keyframes spin-y { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
+.spin-y { animation: spin-y 28s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track, .spin-y { animation: none; }
+}
