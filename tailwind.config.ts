@@ -15,9 +15,12 @@ const config = {
   			sans: [
   				'var(--font-sans)',
                     ...fontFamily.sans
-                ]
+                ],
+  			display: ['var(--font-display)', ...fontFamily.sans],
+  			mono: ['var(--font-mono)', ...fontFamily.mono]
   		},
   		colors: {
+  			lime: { DEFAULT: '#95bf47', 300: '#bef264', 400: '#a3e635' },
   			border: 'var(--border)',
   			input: 'var(--input)',
   			ring: 'var(--ring)',
